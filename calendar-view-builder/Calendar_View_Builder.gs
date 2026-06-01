@@ -3506,7 +3506,10 @@ function renderMonthSection(sheet, startRow, monthDate, eventsByDate, monthIndex
 
   const spacerRow = bodyStartRow + bodyRows;
   sheet.getRange(spacerRow, 1, 1, 7).clear({ contentsOnly: false });
-  sheet.setRowHeight(spacerRow, CALENDAR.layout.spacerRowHeight);
+  // setRowHeightsForced overrides the "Fit to data" resize mode that Sheets
+  // otherwise honors — without -Forced, a 10pt font in the spacer cells will
+  // snap the row back to ~10 px and clip the row-group [+] control.
+  sheet.setRowHeightsForced(spacerRow, 1, CALENDAR.layout.spacerRowHeight);
 
   sheet.setRowHeight(startRow, 34);
   sheet.setRowHeight(startRow + 1, 24);

@@ -19,7 +19,7 @@ All notable changes to Calendar View Builder are documented here.
 
 ### Changed
 
-- **Between-months spacer row is taller (10 → 16 px)** so the row-group `+` expand control isn't clipped when a month group is collapsed. Visible everywhere, not just when groups are enabled — the extra 6 px per spacer row was barely noticeable in the old layout and worth it for the expand control to render cleanly.
+- **Between-months spacer row is taller (10 → 16 px)** so the row-group `+` expand control isn't clipped when a month group is collapsed. Visible everywhere, not just when groups are enabled — the extra 6 px per spacer row was barely noticeable in the old layout and worth it for the expand control to render cleanly. Spacer row now uses `setRowHeightsForced` so the height sticks even when Sheets has the row in "Fit to data" resize mode (the previous `setRowHeight` honored fit-to-data and Sheets snapped the height back to ~10 px based on the cells' 10pt font).
 
 ### Internal
 
