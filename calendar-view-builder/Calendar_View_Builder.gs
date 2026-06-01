@@ -169,7 +169,7 @@ function buildCalendarMenu() {
 
 // Customization
 const CALENDAR = {
-  version: "13.15.1",
+  version: "13.16.0",
   menuName: "Calendar Tools",
   showInitialMenu: true,
   showEventListMenu: true,
@@ -220,6 +220,14 @@ const CALENDAR = {
     fontFamily: "Inter",
 
     frozenWeekdayHeader: true,
+
+    // When TRUE, every month block's body rows get wrapped in a Sheets row
+    // group so users can collapse months they aren't actively working on.
+    // Default ON. The month header row (top of each block) and the bottom
+    // spacer row stay at depth 0 — those depth-0 gap rows are what keep
+    // adjacent depth-1 month groups distinct (shiftRowGroupDepth merges
+    // contiguous same-depth ranges otherwise).
+    groupCalendarMonths: true,
 
     maxEvents: 4,
     filterDefaultLabel: "All Events",
@@ -318,7 +326,7 @@ const CALENDAR = {
     renderRowCapacity: 700,
     dateRowHeight: 18,
     eventRowHeight: 22,
-    spacerRowHeight: 10,
+    spacerRowHeight: 16,
     bufferRowHeight: 5,
   },
 
@@ -336,6 +344,7 @@ const KEY_SETUP_OPTIONS = [
   "showKeyConfiguratorMenuItems",
   "autoRefresh",
   "frozenWeekdayHeader",
+  "groupCalendarMonths",
   "customDate",
   "customTitle",
   "customType",
@@ -373,6 +382,8 @@ const KEY_INITIAL_VALUES = {
   // override, or "Source ↓" to preserve source order without any sort.
   eventSortOrder: "",
   frozenWeekdayHeader: false,
+  // Defaults TRUE in the Key (like autoRefresh) — users opt out, not in.
+  groupCalendarMonths: true,
 };
 
 const KEY_APPEARANCE_OPTIONS = [
@@ -1336,7 +1347,10 @@ function updateKey() {
     }
 
     sheet.getRange(lastSetupRow + 1, 10, rows.length, 3).setValues(rows);
-    sheet.getRange(lastSetupRow + 1, 10, rows.length, 3).setFontFamily(fontFamily);
+    // Only stamp the font on the VALUE column (L = col 12). The Option name
+    // column (K = col 11) is set to Courier New at the column level by
+    // applyKeySheetFormatting_, and stamping Inter here would clobber that.
+    sheet.getRange(lastSetupRow + 1, 12, rows.length, 1).setFontFamily(fontFamily);
     added.setup = rows.length;
 
     // Checkboxes for boolean options.
@@ -1373,7 +1387,10 @@ function updateKey() {
     }
 
     sheet.getRange(lastAppRow + 1, 14, rows.length, 2).setValues(rows);
-    sheet.getRange(lastAppRow + 1, 14, rows.length, 2).setFontFamily(fontFamily);
+    // Only stamp the font on the VALUE column (O = col 15). The Appearance
+    // name column (N = col 14) is set to Courier New at the column level by
+    // applyKeySheetFormatting_, and stamping Inter here would clobber that.
+    sheet.getRange(lastAppRow + 1, 15, rows.length, 1).setFontFamily(fontFamily);
     rows.forEach((row, i) => {
       const color = String(row[1] || "").trim();
       if (looksLikeColor_(color)) {
@@ -2220,6 +2237,7 @@ function buildKeySheet_(sheet) {
   setCheckboxIfOption_(sheet, "showKeyConfiguratorMenuItems");
   setCheckboxIfOption_(sheet, "autoRefresh");
   setCheckboxIfOption_(sheet, "frozenWeekdayHeader");
+  setCheckboxIfOption_(sheet, "groupCalendarMonths");
   setCheckboxIfOption_(sheet, "customAdditionalLabels");
   applyKeyOptionNotes_(sheet);
 
@@ -2651,6 +2669,8 @@ function renderCalendarSheetBody_(sheet, controlsOverride, overrides) {
     row += getMonthBlockRows_();
   });
 
+  applyMonthRowGroups_(sheet, monthInfos.length);
+
   if (isCompressedWeekend_()) {
     // Mon-Fri at standard width, Sat + Sun at half width.
     sheet.setColumnWidths(1, 5, 145);
@@ -2725,6 +2745,60 @@ function renderFrozenWeekdayHeader_(sheet) {
 
 function getMonthBlockRows_() {
   return 2 + 1 + (6 * (1 + getMaxEvents_() + 1)) + 1;
+}
+
+// Wraps each month block's body in a Sheets row group so the user can
+// collapse months they aren't working on. Layout per block:
+//   row N         — month header (depth 0, acts as gap row)
+//   row N+1 … end — body rows (depth 1, grouped)
+//   row N+last    — bottom spacer (depth 0, also a gap row)
+// The depth-0 gap rows on either side of every group are what stop
+// shiftRowGroupDepth from merging adjacent month groups into one big
+// merged group — same pattern as priorityTracker's week blocks.
+//
+// Idempotent: we always clear existing groups first, because changing
+// maxEvents (and thus monthBlockRows) on a refresh would otherwise leave
+// stale groups at the old row offsets.
+function applyMonthRowGroups_(sheet, monthCount) {
+  clearAllRowGroups_(sheet);
+
+  if (!CALENDAR.setup.groupCalendarMonths) return;
+  if (!monthCount || monthCount < 1) return;
+
+  const blockRows = getMonthBlockRows_();
+  // Group offset 1 (first row below the month header) through offset
+  // blockRows-2 (last row before the bottom spacer). Range size is
+  // blockRows - 2 rows.
+  const groupSize = blockRows - 2;
+  if (groupSize < 1) return;
+
+  for (let i = 0; i < monthCount; i++) {
+    const blockStart = CALENDAR.layout.firstMonthRow + (i * blockRows);
+    const groupStart = blockStart + 1;
+    try {
+      sheet.getRange(groupStart, 1, groupSize, 1).shiftRowGroupDepth(1);
+    } catch (err) {
+      // Apps Script can intermittently fail mid-batch on very wide
+      // calendars; skip rather than abort the whole render.
+      Logger.log("[group] failed on block " + i + ": " + err.message);
+    }
+  }
+}
+
+// Removes all row groups from the sheet by repeatedly reducing depth on
+// the full column range. Going DOWN with shiftRowGroupDepth is safe (no
+// merging concerns — there's nothing to merge into); calling -1 in a
+// loop covers any nesting depth the sheet has accumulated.
+function clearAllRowGroups_(sheet) {
+  const lastRow = sheet.getMaxRows();
+  if (lastRow < 1) return;
+  for (let i = 0; i < 5; i++) {
+    try {
+      sheet.getRange(1, 1, lastRow, 1).shiftRowGroupDepth(-1);
+    } catch (err) {
+      break;
+    }
+  }
 }
 
 function getMaxEvents_() {
@@ -3438,7 +3512,10 @@ function renderMonthSection(sheet, startRow, monthDate, eventsByDate, monthIndex
 
   const spacerRow = bodyStartRow + bodyRows;
   sheet.getRange(spacerRow, 1, 1, 7).clear({ contentsOnly: false });
-  sheet.setRowHeight(spacerRow, CALENDAR.layout.spacerRowHeight);
+  // setRowHeightsForced overrides the "Fit to data" resize mode that Sheets
+  // otherwise honors — without -Forced, a 10pt font in the spacer cells will
+  // snap the row back to ~10 px and clip the row-group [+] control.
+  sheet.setRowHeightsForced(spacerRow, 1, CALENDAR.layout.spacerRowHeight);
 
   sheet.setRowHeight(startRow, 34);
   sheet.setRowHeight(startRow + 1, 24);

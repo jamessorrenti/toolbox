@@ -5,6 +5,33 @@ All notable changes to Calendar View Builder are documented here.
 
 ---
 
+## v13.16.0
+
+### Added
+
+- **Collapsible month groups on calendars.** Every rendered month block now wraps its body rows in a Sheets row group, so you can click the `–`/`+` gutter to collapse months you aren't working on. Headers and the bottom spacer between months stay at depth 0, so adjacent month groups don't merge — same gap-row pattern that lets priorityTracker's week blocks coexist.
+- **New Key setup option `groupCalendarMonths`** (default `TRUE` script, `TRUE` Key — opt-out, not opt-in). Untick the checkbox on the Key tab to render calendars without groups.
+
+### Notes
+
+- Groups are recreated on every refresh and adjust to your current `maxEvents` value automatically — changing `maxEvents` and refreshing won't leave stale groups at old row offsets.
+- No auto-collapse: groups are applied expanded. Collapse what you want manually; Sheets remembers the state until the next refresh, which re-applies them expanded again. (If you want sticky collapsed-state, that'd be a future pass.)
+
+### Changed
+
+- **Between-months spacer row is taller (10 → 16 px)** so the row-group `+` expand control isn't clipped when a month group is collapsed. Visible everywhere, not just when groups are enabled — the extra 6 px per spacer row was barely noticeable in the old layout and worth it for the expand control to render cleanly. Spacer row now uses `setRowHeightsForced` so the height sticks even when Sheets has the row in "Fit to data" resize mode (the previous `setRowHeight` honored fit-to-data and Sheets snapped the height back to ~10 px based on the cells' 10pt font).
+
+### Fixed
+
+- **`Update Key (add missing features)` was stamping Inter over the Courier New font on Option (col K) and Appearance (col N) name columns.** The column-wide `Courier New` set by `applyKeySheetFormatting_` was being clobbered because `updateKey` was calling `setFontFamily` across the entire write range. Now `updateKey` only stamps the font on the **value** columns (L for setup-option values, O for appearance hex values), leaving the name columns to inherit the column-level Courier New. Existing rows are untouched.
+
+### Internal
+
+- Restored `clearAllRowGroups_` helper (last seen in v13.13.x; killed in v13.14.2 with the rest of the Group Events by Date feature). Used to wipe groups before every re-render so block-size changes from `maxEvents` don't leave debris.
+- Added `applyMonthRowGroups_(sheet, monthCount)` — walks each month block at the known row offset and calls `Range.shiftRowGroupDepth(1)` on the body range. The depth-0 month-header + bottom-spacer rows act as gap rows that prevent the merging behavior that killed the v13.14.x Group Events by Date attempt.
+
+---
+
 ## v13.15.1
 
 ### Fixed
