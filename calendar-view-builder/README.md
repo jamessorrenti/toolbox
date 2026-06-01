@@ -503,6 +503,7 @@ Setup options are generated from the script defaults. The `Key` tab can override
 | `showKeyConfiguratorMenuItems` | `TRUE` | `FALSE` | Show the three Key Configurator menu items |
 | `autoRefresh` | `TRUE` | `TRUE` | When `TRUE`, calendars auto-refresh on tab switch after source edits. See [Auto-Refresh](#auto-refresh). |
 | `frozenWeekdayHeader` | `TRUE` | `FALSE` | Show a frozen weekday header row |
+| `groupCalendarMonths` | `TRUE` | `TRUE` | Wrap each month's body rows in a collapsible Sheets row group. Click the `–`/`+` gutter to collapse months you aren't working on. Header + bottom spacer rows stay ungrouped. |
 | `customDate` | `Date` | `Date` | Source column used for event dates. Dropdown of headers from `defaultDataSheetName`; accepts custom names. |
 | `customTitle` | `Title` | `Title` | Source column used for event titles. Dropdown of headers. |
 | `customType` | `Type` | `Type` | Source column used for event Type (icon lookup, validation source). Dropdown of headers. |
@@ -794,5 +795,5 @@ Some settings, such as menu visibility, require the spreadsheet to be reloaded.
 ## Current version
 
 ```text
-v13.15.1
+v13.16.0
 ```
