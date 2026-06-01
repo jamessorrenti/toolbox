@@ -17,6 +17,10 @@ All notable changes to Calendar View Builder are documented here.
 - Groups are recreated on every refresh and adjust to your current `maxEvents` value automatically — changing `maxEvents` and refreshing won't leave stale groups at old row offsets.
 - No auto-collapse: groups are applied expanded. Collapse what you want manually; Sheets remembers the state until the next refresh, which re-applies them expanded again. (If you want sticky collapsed-state, that'd be a future pass.)
 
+### Changed
+
+- **Between-months spacer row is taller (10 → 16 px)** so the row-group `+` expand control isn't clipped when a month group is collapsed. Visible everywhere, not just when groups are enabled — the extra 6 px per spacer row was barely noticeable in the old layout and worth it for the expand control to render cleanly.
+
 ### Internal
 
 - Restored `clearAllRowGroups_` helper (last seen in v13.13.x; killed in v13.14.2 with the rest of the Group Events by Date feature). Used to wipe groups before every re-render so block-size changes from `maxEvents` don't leave debris.

@@ -326,7 +326,7 @@ const CALENDAR = {
     renderRowCapacity: 700,
     dateRowHeight: 18,
     eventRowHeight: 22,
-    spacerRowHeight: 10,
+    spacerRowHeight: 16,
     bufferRowHeight: 5,
   },
 
