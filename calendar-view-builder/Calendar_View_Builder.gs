@@ -1347,7 +1347,10 @@ function updateKey() {
     }
 
     sheet.getRange(lastSetupRow + 1, 10, rows.length, 3).setValues(rows);
-    sheet.getRange(lastSetupRow + 1, 10, rows.length, 3).setFontFamily(fontFamily);
+    // Only stamp the font on the VALUE column (L = col 12). The Option name
+    // column (K = col 11) is set to Courier New at the column level by
+    // applyKeySheetFormatting_, and stamping Inter here would clobber that.
+    sheet.getRange(lastSetupRow + 1, 12, rows.length, 1).setFontFamily(fontFamily);
     added.setup = rows.length;
 
     // Checkboxes for boolean options.
@@ -1384,7 +1387,10 @@ function updateKey() {
     }
 
     sheet.getRange(lastAppRow + 1, 14, rows.length, 2).setValues(rows);
-    sheet.getRange(lastAppRow + 1, 14, rows.length, 2).setFontFamily(fontFamily);
+    // Only stamp the font on the VALUE column (O = col 15). The Appearance
+    // name column (N = col 14) is set to Courier New at the column level by
+    // applyKeySheetFormatting_, and stamping Inter here would clobber that.
+    sheet.getRange(lastAppRow + 1, 15, rows.length, 1).setFontFamily(fontFamily);
     rows.forEach((row, i) => {
       const color = String(row[1] || "").trim();
       if (looksLikeColor_(color)) {
