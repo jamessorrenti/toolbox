@@ -169,7 +169,7 @@ function buildCalendarMenu() {
 
 // Customization
 const CALENDAR = {
-  version: "13.16.0",
+  version: "13.16.1",
   menuName: "Calendar Tools",
   showInitialMenu: true,
   showEventListMenu: true,
@@ -860,6 +860,11 @@ function withPerTabOverridesApplied_(sheet, fn) {
 const AUTO_REFRESH = {
   lastSourceChangeKey: "autoRefreshLastSourceChangeAt",
   perCalendarPrefix: "autoRefreshAt:",
+  // dateKey of the calendar's last render in script TZ. Drives the today-
+  // highlight drift check in isCalendarStale_: if the stored date doesn't
+  // match today, the calendar's highlighted cell is pointing at yesterday
+  // (or earlier) and a re-render is needed even with no source edits.
+  perCalendarDateKeyPrefix: "autoRefreshDateKey:",
   lastActiveSheetKey: "autoRefreshLastActiveSheet",
 };
 
@@ -874,12 +879,20 @@ function calendarRefreshKey_(sheet) {
   return AUTO_REFRESH.perCalendarPrefix + sheet.getSheetId();
 }
 
+function calendarRefreshDateKey_(sheet) {
+  return AUTO_REFRESH.perCalendarDateKeyPrefix + sheet.getSheetId();
+}
+
 // Stamp a calendar as "just refreshed" so subsequent isCalendarStale_ checks
-// know it's caught up. Called at the end of renderCalendarSheet.
+// know it's caught up. Called at the end of renderCalendarSheet. Stashes
+// today's dateKey alongside the millisecond timestamp so date-drift can be
+// detected (the today highlight is computed at render time — when the day
+// rolls over, the cell painted "today" is now yesterday).
 function markCalendarRefreshed_(sheet) {
   try {
-    PropertiesService.getDocumentProperties()
-      .setProperty(calendarRefreshKey_(sheet), String(Date.now()));
+    const props = PropertiesService.getDocumentProperties();
+    props.setProperty(calendarRefreshKey_(sheet), String(Date.now()));
+    props.setProperty(calendarRefreshDateKey_(sheet), dateKey(new Date()));
   } catch (err) {}
 }
 
@@ -887,9 +900,24 @@ function isCalendarStale_(sheet) {
   try {
     const docProps = PropertiesService.getDocumentProperties();
     const lastChangeAt = Number(docProps.getProperty(AUTO_REFRESH.lastSourceChangeKey) || 0);
-    if (!lastChangeAt) return false; // No edits recorded yet
     const lastRefreshAt = Number(docProps.getProperty(calendarRefreshKey_(sheet)) || 0);
-    return lastRefreshAt < lastChangeAt;
+
+    // Source-edit staleness: a tracked source edit happened after the last
+    // render of this calendar.
+    if (lastChangeAt && lastRefreshAt < lastChangeAt) return true;
+
+    // Date-drift staleness: midnight has crossed since the last render, so
+    // the today-highlight cell is one (or more) days stale. Falls back to
+    // deriving the stored dateKey from lastRefreshAt when no explicit key
+    // is stashed (pre-v13.16.1 state — first stale-check after upgrade).
+    const todayKey = dateKey(new Date());
+    let lastDateKey = docProps.getProperty(calendarRefreshDateKey_(sheet)) || "";
+    if (!lastDateKey && lastRefreshAt) {
+      lastDateKey = dateKey(new Date(lastRefreshAt));
+    }
+    if (lastDateKey && lastDateKey !== todayKey) return true;
+
+    return false;
   } catch (err) {
     return false;
   }

@@ -795,5 +795,5 @@ Some settings, such as menu visibility, require the spreadsheet to be reloaded.
 ## Current version
 
 ```text
-v13.16.0
+v13.16.1
 ```

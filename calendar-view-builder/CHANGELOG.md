@@ -5,6 +5,21 @@ All notable changes to Calendar View Builder are documented here.
 
 ---
 
+## v13.16.1
+
+### Fixed
+
+- **Today highlight no longer requires a manual refresh after midnight.** The v13.14.0 today-highlight is computed at render time, so a calendar rendered yesterday painted yesterday's cell as "today" and stayed that way until somebody hit Refresh. Auto-Refresh's staleness check now treats **date drift** as a stale signal — when the day has rolled over since the last render, the calendar auto-refreshes the next time the user switches to that tab (same path that already handles source-edit staleness). No new triggers or per-user setup; piggybacks on the existing `onSelectionChange` tab-switch path.
+- Edge case: if a viewer has the calendar tab already open at midnight and never switches away, the highlight won't auto-update until they navigate away and back — clicking within the same tab doesn't re-check (intentional, to avoid polling on every cell click). A scheduled refresh trigger could fix that but would require per-user setup; not worth it for one feature.
+
+### Internal
+
+- Added `perCalendarDateKeyPrefix: "autoRefreshDateKey:"` to `AUTO_REFRESH` config + `calendarRefreshDateKey_(sheet)` helper.
+- `markCalendarRefreshed_` now stashes `dateKey(new Date())` alongside the millisecond timestamp.
+- `isCalendarStale_` checks date drift in addition to source-edit timestamp. Pre-v13.16.1 installs (no stashed dateKey) fall back to deriving the dateKey from the existing `lastRefreshAt` timestamp on first check.
+
+---
+
 ## v13.16.0
 
 ### Added
