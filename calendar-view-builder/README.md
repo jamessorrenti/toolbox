@@ -33,6 +33,7 @@ calendar-view-builder/
   themes/
     index.json
     standard.json
+    horizon.json
     plum.json
     grayscale.json
     dark-mode.json
@@ -251,7 +252,8 @@ The default registry ships with these themes:
 
 | Theme | Vibe |
 |---|---|
-| **Standard** | Clean blue/teal/indigo palette, Google Calendar-style. The current default. |
+| **Standard** | House palette — 12 distinct month colors, expanded category palette. The current default. |
+| **Horizon** | Clean blue/teal/indigo palette, Google Calendar-style. Formerly the default. |
 | **Plum** | Deep purple title, magenta/teal/blue month rotation. Formerly Berry; formerly the default. |
 | **Grayscale** | Pure monochrome. Title near-black, months cycle through dark, medium, light gray. |
 | **Dark Mode** | Dark backgrounds, light text. Blue, green, and purple month accents. |
@@ -282,7 +284,7 @@ A theme file is a small JSON document:
 }
 ```
 
-- `colors` keys must match entries in `CALENDAR.colors` (e.g. `titleBackground`, `month1HeaderBackground`, `eventDefaultBackground`). Unknown keys are ignored.
+- `colors` keys must match entries in `CALENDAR.colors` (e.g. `titleBackground`, `month1HeaderBackground`..`month12HeaderBackground`, `eventDefaultBackground`). Unknown keys are ignored. Months cycle through 12 color slots by position in the rendered view (`MONTH_THEME_SLOT_COUNT`); a theme can define fewer than 12 by leaving unused slots to fall back to script defaults.
 - `setup` keys must match entries in `CALENDAR.setup` (e.g. `fontFamily`, `dateFormat`, `customAdditionalLabelsStyle`). Unknown keys are ignored.
 - `categoryPalette` is positional: `palette[0]` overwrites the 1st named category in the Category section, `palette[1]` the 2nd, and so on. Categories beyond the palette length keep their existing colors.
 - All three fields are optional. A theme can carry any combination.

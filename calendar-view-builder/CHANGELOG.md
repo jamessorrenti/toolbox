@@ -5,6 +5,20 @@ All notable changes to Calendar View Builder are documented here.
 
 ---
 
+## v13.18.0
+
+### Added
+
+- **12 month color slots.** Themes can now define `month1`..`month12` colors (was `month1`..`month3`); rendered months cycle through all 12 by position before repeating. Existing themes were extended by repeating their original 3-color pattern across the new slots, so their look is unchanged.
+- **Expanded category palette on Standard.** The default theme now ships 6 category colors instead of 3.
+
+### Changed
+
+- **New script default theme: Standard.** Replaced with the house palette — 12 distinct month colors plus the expanded category palette.
+- **Old Standard renamed to Horizon.** Same blue/teal/indigo Google Calendar-style palette, no longer the default — pick it from `Calendar Tools > Import Theme`.
+
+---
+
 ## v13.17.0
 
 ### Changed

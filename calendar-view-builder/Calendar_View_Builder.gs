@@ -167,9 +167,14 @@ function buildCalendarMenu() {
 
 
 
+// Number of distinct month color slots a theme can define (month1..monthN).
+// Rendered months cycle through these by position in the view, so a 12-month
+// span shows a unique color per slot before repeating.
+const MONTH_THEME_SLOT_COUNT = 12;
+
 // Customization
 const CALENDAR = {
-  version: "13.17.0",
+  version: "13.18.0",
   menuName: "Calendar Tools",
   showInitialMenu: true,
   showEventListMenu: true,
@@ -275,48 +280,129 @@ const CALENDAR = {
   },
 
   colors: {
-    titleBackground: "#1A73E8",
+    titleBackground: "#192147",
     titleFontColor: "#FFFFFF",
-    titleRefreshColor: "#1A73E8",
-    titleAccentColor: "#1558B0",
+    titleRefreshColor: "#192147",
+    titleAccentColor: "#6A67FE",
 
-    titleWeekBackground: "#D2E3FC",
-    titleWeekFontColor: "#174EA6",
+    titleWeekBackground: "#B4B2FE",
+    titleWeekFontColor: "#192147",
 
-    month1HeaderBackground: "#1A73E8",
+    month1HeaderBackground: "#6A67FE",
     month1HeaderFontColor: "#FFFFFF",
-    month1WeekBackground: "#D2E3FC",
-    month1WeekFontColor: "#174EA6",
+    month1WeekBackground: "#E4E3FF",
+    month1WeekFontColor: "#4B4AB4",
     month1DaysBackground: "#FFFFFF",
-    month1DaysFontColor: "#202124",
-    month1DaysInactiveBackgroundColor: "#F1F3F4",
-    month1DaysInactiveFontColor: "#9AA0A6",
+    month1DaysFontColor: "#515774",
+    month1DaysInactiveBackgroundColor: "#E2E4EA",
+    month1DaysInactiveFontColor: "#B3B6C1",
 
-    month2HeaderBackground: "#12805C",
+    month2HeaderBackground: "#FF5C83",
     month2HeaderFontColor: "#FFFFFF",
-    month2WeekBackground: "#CEEAE1",
-    month2WeekFontColor: "#0B5D42",
+    month2WeekBackground: "#FFE1E8",
+    month2WeekFontColor: "#B23553",
     month2DaysBackground: "#FFFFFF",
-    month2DaysFontColor: "#202124",
-    month2DaysInactiveBackgroundColor: "#F1F3F4",
-    month2DaysInactiveFontColor: "#9AA0A6",
+    month2DaysFontColor: "#515774",
+    month2DaysInactiveBackgroundColor: "#E2E4EA",
+    month2DaysInactiveFontColor: "#B3B6C1",
 
-    month3HeaderBackground: "#3949AB",
+    month3HeaderBackground: "#63C740",
     month3HeaderFontColor: "#FFFFFF",
-    month3WeekBackground: "#D6D9F5",
-    month3WeekFontColor: "#28308F",
+    month3WeekBackground: "#DFF3D6",
+    month3WeekFontColor: "#3C7A28",
     month3DaysBackground: "#FFFFFF",
-    month3DaysFontColor: "#202124",
-    month3DaysInactiveBackgroundColor: "#F1F3F4",
-    month3DaysInactiveFontColor: "#9AA0A6",
+    month3DaysFontColor: "#515774",
+    month3DaysInactiveBackgroundColor: "#E2E4EA",
+    month3DaysInactiveFontColor: "#B3B6C1",
+
+    month4HeaderBackground: "#5CABDF",
+    month4HeaderFontColor: "#FFFFFF",
+    month4WeekBackground: "#DCEFFA",
+    month4WeekFontColor: "#2E6E96",
+    month4DaysBackground: "#FFFFFF",
+    month4DaysFontColor: "#515774",
+    month4DaysInactiveBackgroundColor: "#E2E4EA",
+    month4DaysInactiveFontColor: "#B3B6C1",
+
+    month5HeaderBackground: "#D66C7B",
+    month5HeaderFontColor: "#FFFFFF",
+    month5WeekBackground: "#F7E1E4",
+    month5WeekFontColor: "#954A56",
+    month5DaysBackground: "#FFFFFF",
+    month5DaysFontColor: "#515774",
+    month5DaysInactiveBackgroundColor: "#E2E4EA",
+    month5DaysInactiveFontColor: "#B3B6C1",
+
+    month6HeaderBackground: "#C98DEF",
+    month6HeaderFontColor: "#FFFFFF",
+    month6WeekBackground: "#F1E4FC",
+    month6WeekFontColor: "#7A4FAE",
+    month6DaysBackground: "#FFFFFF",
+    month6DaysFontColor: "#515774",
+    month6DaysInactiveBackgroundColor: "#E2E4EA",
+    month6DaysInactiveFontColor: "#B3B6C1",
+
+    month7HeaderBackground: "#FAA669",
+    month7HeaderFontColor: "#192147",
+    month7WeekBackground: "#FEEBDA",
+    month7WeekFontColor: "#B06B2C",
+    month7DaysBackground: "#FFFFFF",
+    month7DaysFontColor: "#515774",
+    month7DaysInactiveBackgroundColor: "#E2E4EA",
+    month7DaysInactiveFontColor: "#B3B6C1",
+
+    month8HeaderBackground: "#3AEFC3",
+    month8HeaderFontColor: "#192147",
+    month8WeekBackground: "#DAFBF3",
+    month8WeekFontColor: "#1F8A70",
+    month8DaysBackground: "#FFFFFF",
+    month8DaysFontColor: "#515774",
+    month8DaysInactiveBackgroundColor: "#E2E4EA",
+    month8DaysInactiveFontColor: "#B3B6C1",
+
+    month9HeaderBackground: "#5D5AE7",
+    month9HeaderFontColor: "#FFFFFF",
+    month9WeekBackground: "#E3E2FB",
+    month9WeekFontColor: "#3B399E",
+    month9DaysBackground: "#FFFFFF",
+    month9DaysFontColor: "#515774",
+    month9DaysInactiveBackgroundColor: "#E2E4EA",
+    month9DaysInactiveFontColor: "#B3B6C1",
+
+    month10HeaderBackground: "#3DB67B",
+    month10HeaderFontColor: "#FFFFFF",
+    month10WeekBackground: "#DFF5EB",
+    month10WeekFontColor: "#22764F",
+    month10DaysBackground: "#FFFFFF",
+    month10DaysFontColor: "#515774",
+    month10DaysInactiveBackgroundColor: "#E2E4EA",
+    month10DaysInactiveFontColor: "#B3B6C1",
+
+    month11HeaderBackground: "#F8CD6B",
+    month11HeaderFontColor: "#192147",
+    month11WeekBackground: "#FDF2DA",
+    month11WeekFontColor: "#9C7419",
+    month11DaysBackground: "#FFFFFF",
+    month11DaysFontColor: "#515774",
+    month11DaysInactiveBackgroundColor: "#E2E4EA",
+    month11DaysInactiveFontColor: "#B3B6C1",
+
+    month12HeaderBackground: "#ED6E85",
+    month12HeaderFontColor: "#FFFFFF",
+    month12WeekBackground: "#FBE1E6",
+    month12WeekFontColor: "#A8354A",
+    month12DaysBackground: "#FFFFFF",
+    month12DaysFontColor: "#515774",
+    month12DaysInactiveBackgroundColor: "#E2E4EA",
+    month12DaysInactiveFontColor: "#B3B6C1",
 
     eventDefaultBackground: "#FFFFFF",
-    eventDefaultFontColor: "#202124",
-    overflowBackground: "#F1F3F4",
-    overflowFontColor: "#1A73E8",
+    eventDefaultFontColor: "#515774",
+    overflowBackground: "#F4F4F6",
+    overflowFontColor: "#515774",
 
-    todayBackground: "#E8F0FE",
-    todayFontColor: "#1A73E8",
+    todayBackground: "#D9D9FE",
+    todayFontColor: "#4B4AB4",
   },
 
   layout: {
@@ -386,6 +472,19 @@ const KEY_INITIAL_VALUES = {
   groupCalendarMonths: true,
 };
 
+// Per-month color keys, expanded for each of the MONTH_THEME_SLOT_COUNT slots
+// below (monthNHeaderBackground, monthNHeaderFontColor, ...).
+const MONTH_APPEARANCE_SUFFIXES = [
+  "HeaderBackground",
+  "HeaderFontColor",
+  "WeekBackground",
+  "WeekFontColor",
+  "DaysBackground",
+  "DaysFontColor",
+  "DaysInactiveBackgroundColor",
+  "DaysInactiveFontColor",
+];
+
 const KEY_APPEARANCE_OPTIONS = [
   "titleBackground",
   "titleFontColor",
@@ -399,34 +498,12 @@ const KEY_APPEARANCE_OPTIONS = [
   "overflowFontColor",
   "todayBackground",
   "todayFontColor",
-
-  "month1HeaderBackground",
-  "month1HeaderFontColor",
-  "month1WeekBackground",
-  "month1WeekFontColor",
-  "month1DaysBackground",
-  "month1DaysFontColor",
-  "month1DaysInactiveBackgroundColor",
-  "month1DaysInactiveFontColor",
-
-  "month2HeaderBackground",
-  "month2HeaderFontColor",
-  "month2WeekBackground",
-  "month2WeekFontColor",
-  "month2DaysBackground",
-  "month2DaysFontColor",
-  "month2DaysInactiveBackgroundColor",
-  "month2DaysInactiveFontColor",
-
-  "month3HeaderBackground",
-  "month3HeaderFontColor",
-  "month3WeekBackground",
-  "month3WeekFontColor",
-  "month3DaysBackground",
-  "month3DaysFontColor",
-  "month3DaysInactiveBackgroundColor",
-  "month3DaysInactiveFontColor",
-];
+].concat(
+  Array.from({ length: MONTH_THEME_SLOT_COUNT }, (_, i) => i + 1).reduce(
+    (keys, slot) => keys.concat(MONTH_APPEARANCE_SUFFIXES.map(suffix => "month" + slot + suffix)),
+    []
+  )
+);
 
 // Options offered in the eventSortOrder dropdown.
 //   "↓" = ascending  (A-Z, oldest first, lowest first)
@@ -3690,7 +3767,7 @@ function showOverflowModal_(sheet, dateKeyValue) {
   const html = HtmlService.createHtmlOutput(
     '<!doctype html><html><head><base target="_top"><style>' +
       'body{font-family:Arial,sans-serif;margin:0;padding:18px;background:#fff;color:#222;}' +
-      'h1{font-size:18px;margin:0 0 4px;color:#1A73E8;}' +
+      'h1{font-size:18px;margin:0 0 4px;color:#192147;}' +
       '.sub{font-size:12px;color:#555;margin-bottom:14px;}' +
       '.event{border-radius:10px;padding:10px 12px;margin:0 0 10px;border:1px solid rgba(0,0,0,.12);white-space:pre-line;}' +
       '.title{font-size:14px;font-weight:700;text-decoration:none;white-space:pre-line;}' +
@@ -3718,43 +3795,18 @@ function formatDateKeyForDisplay_(dateKeyValue) {
 }
 
 function getMonthTheme(monthIndexInView) {
-  const themeIndex = monthIndexInView % 3;
-
-  if (themeIndex === 0) {
-    return {
-      monthBackground: CALENDAR.colors.month1HeaderBackground,
-      monthFontColor: CALENDAR.colors.month1HeaderFontColor,
-      weekBackground: CALENDAR.colors.month1WeekBackground,
-      weekFontColor: CALENDAR.colors.month1WeekFontColor,
-      daysBackground: CALENDAR.colors.month1DaysBackground,
-      daysFontColor: CALENDAR.colors.month1DaysFontColor,
-      inactiveDaysBackground: CALENDAR.colors.month1DaysInactiveBackgroundColor,
-      inactiveDaysFontColor: CALENDAR.colors.month1DaysInactiveFontColor,
-    };
-  }
-
-  if (themeIndex === 1) {
-    return {
-      monthBackground: CALENDAR.colors.month2HeaderBackground,
-      monthFontColor: CALENDAR.colors.month2HeaderFontColor,
-      weekBackground: CALENDAR.colors.month2WeekBackground,
-      weekFontColor: CALENDAR.colors.month2WeekFontColor,
-      daysBackground: CALENDAR.colors.month2DaysBackground,
-      daysFontColor: CALENDAR.colors.month2DaysFontColor,
-      inactiveDaysBackground: CALENDAR.colors.month2DaysInactiveBackgroundColor,
-      inactiveDaysFontColor: CALENDAR.colors.month2DaysInactiveFontColor,
-    };
-  }
+  const slot = (monthIndexInView % MONTH_THEME_SLOT_COUNT) + 1;
+  const prefix = "month" + slot;
 
   return {
-    monthBackground: CALENDAR.colors.month3HeaderBackground,
-    monthFontColor: CALENDAR.colors.month3HeaderFontColor,
-    weekBackground: CALENDAR.colors.month3WeekBackground,
-    weekFontColor: CALENDAR.colors.month3WeekFontColor,
-    daysBackground: CALENDAR.colors.month3DaysBackground,
-    daysFontColor: CALENDAR.colors.month3DaysFontColor,
-    inactiveDaysBackground: CALENDAR.colors.month3DaysInactiveBackgroundColor,
-    inactiveDaysFontColor: CALENDAR.colors.month3DaysInactiveFontColor,
+    monthBackground: CALENDAR.colors[prefix + "HeaderBackground"],
+    monthFontColor: CALENDAR.colors[prefix + "HeaderFontColor"],
+    weekBackground: CALENDAR.colors[prefix + "WeekBackground"],
+    weekFontColor: CALENDAR.colors[prefix + "WeekFontColor"],
+    daysBackground: CALENDAR.colors[prefix + "DaysBackground"],
+    daysFontColor: CALENDAR.colors[prefix + "DaysFontColor"],
+    inactiveDaysBackground: CALENDAR.colors[prefix + "DaysInactiveBackgroundColor"],
+    inactiveDaysFontColor: CALENDAR.colors[prefix + "DaysInactiveFontColor"],
   };
 }
 
@@ -4606,7 +4658,7 @@ function showWorkingModal(message) {
     '<!doctype html><html><head><base target="_top"><style>' +
     'body{font-family:Arial,sans-serif;margin:0;padding:20px;text-align:center;}' +
     '.box{display:inline-block;padding:18px 22px;border:1px solid #d0d0d0;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);}' +
-    '.spin{width:28px;height:28px;margin:0 auto 12px;border:4px solid #d9d9d9;border-top:4px solid #1A73E8;border-radius:50%;animation:spin 1s linear infinite;}' +
+    '.spin{width:28px;height:28px;margin:0 auto 12px;border:4px solid #d9d9d9;border-top:4px solid #6A67FE;border-radius:50%;animation:spin 1s linear infinite;}' +
     '@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}' +
     '.msg{font-size:14px;color:#333;}' +
     '</style></head><body><div class="box"><div class="spin"></div><div class="msg">' +

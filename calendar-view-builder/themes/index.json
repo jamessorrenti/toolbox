@@ -4,7 +4,12 @@
     {
       "name": "Standard",
       "file": "standard.json",
-      "description": "Clean blue/teal/indigo palette in a Google Calendar-style register (current default)."
+      "description": "House palette — 12 distinct month colors, expanded category palette (current default)."
+    },
+    {
+      "name": "Horizon",
+      "file": "horizon.json",
+      "description": "Clean blue/teal/indigo palette in a Google Calendar-style register (formerly the default)."
     },
     {
       "name": "Plum",
