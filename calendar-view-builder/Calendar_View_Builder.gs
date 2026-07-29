@@ -169,7 +169,7 @@ function buildCalendarMenu() {
 
 // Customization
 const CALENDAR = {
-  version: "13.16.0",
+  version: "13.17.0",
   menuName: "Calendar Tools",
   showInitialMenu: true,
   showEventListMenu: true,
@@ -275,48 +275,48 @@ const CALENDAR = {
   },
 
   colors: {
-    titleBackground: "#4A0039",
+    titleBackground: "#1A73E8",
     titleFontColor: "#FFFFFF",
-    titleRefreshColor: "#4A0039",
-    titleAccentColor: "#7A005D",
+    titleRefreshColor: "#1A73E8",
+    titleAccentColor: "#1558B0",
 
-    titleWeekBackground: "#EAB8F2",
-    titleWeekFontColor: "#000000",
+    titleWeekBackground: "#D2E3FC",
+    titleWeekFontColor: "#174EA6",
 
-    month1HeaderBackground: "#7A005D",
+    month1HeaderBackground: "#1A73E8",
     month1HeaderFontColor: "#FFFFFF",
-    month1WeekBackground: "#EAB8F2",
-    month1WeekFontColor: "#000000",
+    month1WeekBackground: "#D2E3FC",
+    month1WeekFontColor: "#174EA6",
     month1DaysBackground: "#FFFFFF",
-    month1DaysFontColor: "#000000",
-    month1DaysInactiveBackgroundColor: "#F2EEEB",
-    month1DaysInactiveFontColor: "#949494",
+    month1DaysFontColor: "#202124",
+    month1DaysInactiveBackgroundColor: "#F1F3F4",
+    month1DaysInactiveFontColor: "#9AA0A6",
 
-    month2HeaderBackground: "#0C674D",
+    month2HeaderBackground: "#12805C",
     month2HeaderFontColor: "#FFFFFF",
-    month2WeekBackground: "#BAE5D9",
-    month2WeekFontColor: "#000000",
+    month2WeekBackground: "#CEEAE1",
+    month2WeekFontColor: "#0B5D42",
     month2DaysBackground: "#FFFFFF",
-    month2DaysFontColor: "#000000",
-    month2DaysInactiveBackgroundColor: "#F2EEEB",
-    month2DaysInactiveFontColor: "#949494",
+    month2DaysFontColor: "#202124",
+    month2DaysInactiveBackgroundColor: "#F1F3F4",
+    month2DaysInactiveFontColor: "#9AA0A6",
 
-    month3HeaderBackground: "#1E4AA9",
+    month3HeaderBackground: "#3949AB",
     month3HeaderFontColor: "#FFFFFF",
-    month3WeekBackground: "#B9DBF3",
-    month3WeekFontColor: "#000000",
+    month3WeekBackground: "#D6D9F5",
+    month3WeekFontColor: "#28308F",
     month3DaysBackground: "#FFFFFF",
-    month3DaysFontColor: "#000000",
-    month3DaysInactiveBackgroundColor: "#F2EEEB",
-    month3DaysInactiveFontColor: "#949494",
+    month3DaysFontColor: "#202124",
+    month3DaysInactiveBackgroundColor: "#F1F3F4",
+    month3DaysInactiveFontColor: "#9AA0A6",
 
     eventDefaultBackground: "#FFFFFF",
-    eventDefaultFontColor: "#000000",
-    overflowBackground: "#F2EEEB",
-    overflowFontColor: "#4A0039",
+    eventDefaultFontColor: "#202124",
+    overflowBackground: "#F1F3F4",
+    overflowFontColor: "#1A73E8",
 
-    todayBackground: "#FCE4EC",
-    todayFontColor: "#4A0039",
+    todayBackground: "#E8F0FE",
+    todayFontColor: "#1A73E8",
   },
 
   layout: {
@@ -3690,7 +3690,7 @@ function showOverflowModal_(sheet, dateKeyValue) {
   const html = HtmlService.createHtmlOutput(
     '<!doctype html><html><head><base target="_top"><style>' +
       'body{font-family:Arial,sans-serif;margin:0;padding:18px;background:#fff;color:#222;}' +
-      'h1{font-size:18px;margin:0 0 4px;color:#4A0039;}' +
+      'h1{font-size:18px;margin:0 0 4px;color:#1A73E8;}' +
       '.sub{font-size:12px;color:#555;margin-bottom:14px;}' +
       '.event{border-radius:10px;padding:10px 12px;margin:0 0 10px;border:1px solid rgba(0,0,0,.12);white-space:pre-line;}' +
       '.title{font-size:14px;font-weight:700;text-decoration:none;white-space:pre-line;}' +
@@ -4606,7 +4606,7 @@ function showWorkingModal(message) {
     '<!doctype html><html><head><base target="_top"><style>' +
     'body{font-family:Arial,sans-serif;margin:0;padding:20px;text-align:center;}' +
     '.box{display:inline-block;padding:18px 22px;border:1px solid #d0d0d0;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);}' +
-    '.spin{width:28px;height:28px;margin:0 auto 12px;border:4px solid #d9d9d9;border-top:4px solid #4A0039;border-radius:50%;animation:spin 1s linear infinite;}' +
+    '.spin{width:28px;height:28px;margin:0 auto 12px;border:4px solid #d9d9d9;border-top:4px solid #1A73E8;border-radius:50%;animation:spin 1s linear infinite;}' +
     '@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}' +
     '.msg{font-size:14px;color:#333;}' +
     '</style></head><body><div class="box"><div class="spin"></div><div class="msg">' +

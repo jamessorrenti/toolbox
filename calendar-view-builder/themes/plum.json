@@ -1,6 +1,6 @@
 {
-  "name": "Berry",
-  "description": "Deep purple title with magenta/teal/blue month rotation. The current script default.",
+  "name": "Plum",
+  "description": "Deep purple title with magenta/teal/blue month rotation. Formerly Berry; formerly the script default.",
   "setup": {
     "fontFamily": "Inter"
   },

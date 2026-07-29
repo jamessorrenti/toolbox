@@ -5,6 +5,15 @@ All notable changes to Calendar View Builder are documented here.
 
 ---
 
+## v13.17.0
+
+### Changed
+
+- **New script default theme: Standard.** A clean blue/teal/indigo palette in a Google Calendar-style register, replacing the old deep-purple default.
+- **Berry renamed to Plum.** Same colors, no longer the default — pick it from `Calendar Tools > Import Theme` if you liked the old look.
+
+---
+
 ## v13.16.0
 
 ### Added

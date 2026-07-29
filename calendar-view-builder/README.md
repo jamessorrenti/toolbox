@@ -32,7 +32,8 @@ calendar-view-builder/
   CHANGELOG.md
   themes/
     index.json
-    berry.json
+    standard.json
+    plum.json
     grayscale.json
     dark-mode.json
     sunset.json
@@ -250,7 +251,8 @@ The default registry ships with these themes:
 
 | Theme | Vibe |
 |---|---|
-| **Berry** | Deep purple title, magenta/teal/blue month rotation. The current default. |
+| **Standard** | Clean blue/teal/indigo palette, Google Calendar-style. The current default. |
+| **Plum** | Deep purple title, magenta/teal/blue month rotation. Formerly Berry; formerly the default. |
 | **Grayscale** | Pure monochrome. Title near-black, months cycle through dark, medium, light gray. |
 | **Dark Mode** | Dark backgrounds, light text. Blue, green, and purple month accents. |
 | **Sunset** | Warm oranges, corals, and dusky pinks. |
@@ -291,7 +293,7 @@ The manifest (`index.json`) lists available themes:
 {
   "version": 1,
   "themes": [
-    { "name": "Berry", "file": "berry.json", "description": "..." }
+    { "name": "Standard", "file": "standard.json", "description": "..." }
   ]
 }
 ```

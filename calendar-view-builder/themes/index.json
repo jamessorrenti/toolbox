@@ -2,9 +2,14 @@
   "version": 1,
   "themes": [
     {
-      "name": "Berry",
-      "file": "berry.json",
-      "description": "Deep purple title with magenta/teal/blue month rotation (current default)."
+      "name": "Standard",
+      "file": "standard.json",
+      "description": "Clean blue/teal/indigo palette in a Google Calendar-style register (current default)."
+    },
+    {
+      "name": "Plum",
+      "file": "plum.json",
+      "description": "Deep purple title with magenta/teal/blue month rotation (formerly Berry; formerly the default)."
     },
     {
       "name": "Grayscale",

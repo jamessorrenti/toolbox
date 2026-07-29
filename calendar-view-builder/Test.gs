@@ -157,15 +157,15 @@ function testThemeFetch() {
   Logger.log("  count: " + themes.length);
   themes.forEach(t => Logger.log("    " + t.name + " (" + t.file + ")"));
 
-  Logger.log("--- fetchTheme_('berry.json') ---");
-  const berry = fetchTheme_("berry.json");
-  if (!berry) {
+  Logger.log("--- fetchTheme_('standard.json') ---");
+  const standard = fetchTheme_("standard.json");
+  if (!standard) {
     Logger.log("  fetch failed");
     return;
   }
-  Logger.log("  name: " + berry.name);
-  Logger.log("  colors keys: " + Object.keys(berry.colors || {}).length);
-  Logger.log("  categoryPalette: " + JSON.stringify(berry.categoryPalette));
+  Logger.log("  name: " + standard.name);
+  Logger.log("  colors keys: " + Object.keys(standard.colors || {}).length);
+  Logger.log("  categoryPalette: " + JSON.stringify(standard.categoryPalette));
 }
 
 // ---------- end-to-end render ----------
